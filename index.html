@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кім? Не? — Қазақ тілі, 3-сынып</title>
+<meta name="description" content="«Кім? Не? сұрақтарына жауап беретін сөздер» — 3-сынып, қазақ тілі. Тапсырма, бағалау критерийлері және интерактивті ойындар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  :root{
+    --p900:#2e1065; --p800:#3b0f80; --p700:#5b21b6; --p600:#7c3aed; --p500:#8b5cf6;
+    --p300:#c4b5fd; --p200:#ddd6fe; --p100:#ede9fe; --p50:#f7f4ff;
+    --yellow:#ffd84d; --yellow-soft:#fff6cc;
+    --green:#16a34a; --green-soft:#dcfce7; --red:#dc2626; --red-soft:#fee2e2;
+    --blue:#2563eb; --orange:#f59e0b;
+    --ink:#1f1640; --muted:#5b5378;
+    --radius:22px;
+    --shadow:0 10px 30px rgba(46,16,101,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink); line-height:1.5;
+    background:
+      radial-gradient(circle at 10% 0%, #a78bfa 0, transparent 40%),
+      radial-gradient(circle at 90% 20%, #c084fc 0, transparent 35%),
+      linear-gradient(180deg,#6d28d9 0%,#7c3aed 40%,#8b5cf6 100%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:20px 16px 40px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; text-align:center; color:#fff; padding:28px 8px 8px}
+  .badges{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:14px}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-weight:900; border-radius:999px; padding:8px 18px; box-shadow:var(--shadow)}
+  .badge.pair{background:var(--p900); color:#fff; font-size:1.5rem; letter-spacing:.5px; border:3px solid var(--p300)}
+  .badge.la{background:#fff; color:var(--p900); font-size:1.25rem}
+  .badge.la span{color:var(--blue)}
+  .subject{display:inline-block; background:var(--p100); color:var(--p900); font-weight:800; padding:6px 18px; border-radius:999px; margin-bottom:14px}
+  .title{
+    display:inline-block; background:var(--yellow-soft); color:var(--p900);
+    border:3px solid var(--yellow); border-radius:var(--radius);
+    font-size:clamp(1.35rem,4.2vw,2.2rem); font-weight:900; line-height:1.2;
+    padding:16px 26px; box-shadow:var(--shadow); max-width:720px;
+  }
+  .stars{position:absolute; inset:0; pointer-events:none}
+  .stars i{position:absolute; color:var(--yellow); font-style:normal; animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.4; transform:scale(.8)}50%{opacity:1; transform:scale(1.15)}}
+  .nav{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:22px 0 6px}
+  .nav a{color:#fff; text-decoration:none; font-weight:800; font-size:.95rem; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); padding:6px 14px; border-radius:999px}
+  .nav a:hover{background:rgba(255,255,255,.28)}
+
+  /* ---------- cards ---------- */
+  .card{background:#fff; border-radius:var(--radius); padding:22px; margin-top:22px; box-shadow:var(--shadow); border:3px solid var(--p200)}
+  .card h2{
+    display:inline-flex; align-items:center; gap:10px; margin:-38px 0 14px -6px;
+    background:var(--p800); color:#fff; font-size:1.35rem; font-weight:900;
+    padding:8px 20px; border-radius:999px; box-shadow:0 6px 16px rgba(46,16,101,.3);
+  }
+  .card h3{margin:0 0 6px; color:var(--p700); font-size:1.15rem}
+  .muted{color:var(--muted)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr} }
+
+  ol.steps{list-style:none; padding:0; margin:0; counter-reset:s}
+  ol.steps>li{counter-increment:s; position:relative; padding:6px 0 10px 46px}
+  ol.steps>li::before{
+    content:counter(s); position:absolute; left:0; top:4px; width:34px; height:34px; border-radius:50%;
+    background:var(--p600); color:#fff; font-weight:900; display:grid; place-items:center;
+  }
+  .note{background:var(--yellow-soft); border:2px solid var(--yellow); border-radius:16px; padding:12px 16px; margin-top:10px}
+  .note b{color:#b45309}
+
+  /* ---------- theory ---------- */
+  .theory{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:620px){ .theory{grid-template-columns:1fr} }
+  .tbox{border-radius:18px; padding:16px; border:2px solid}
+  .tbox.kim{background:#eef4ff; border-color:#93c5fd}
+  .tbox.ne{background:#fff4e6; border-color:#fdba74}
+  .tbox .q{font-size:1.8rem; font-weight:900}
+  .tbox.kim .q{color:var(--blue)}
+  .tbox.ne .q{color:#ea580c}
+  .ex{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .ex span{background:#fff; border-radius:999px; padding:3px 12px; font-weight:700; border:1px solid rgba(0,0,0,.08)}
+
+  /* ---------- criteria ---------- */
+  table.crit{width:100%; border-collapse:collapse}
+  table.crit td{padding:10px 8px; border-bottom:1px solid var(--p100); vertical-align:middle}
+  table.crit td.n{width:40px}
+  table.crit td.pts{text-align:right; white-space:nowrap; font-weight:900; color:var(--p800)}
+  .num{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; color:#fff; font-weight:900; font-size:.9rem}
+  .total{display:flex; justify-content:flex-end; align-items:center; gap:14px; margin-top:14px; background:var(--yellow-soft); border-radius:14px; padding:10px 14px; font-weight:900; font-size:1.15rem}
+  .total .big{background:var(--p800); color:#fff; border-radius:999px; padding:4px 22px; font-size:1.4rem}
+
+  /* ---------- games ---------- */
+  .game-head{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+  .btn{
+    font:inherit; font-weight:900; border:0; cursor:pointer; border-radius:999px; padding:10px 20px;
+    background:var(--p600); color:#fff; box-shadow:0 4px 0 var(--p800); transition:transform .08s, box-shadow .08s;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--p800)}
+  .btn.ghost{background:var(--p100); color:var(--p800); box-shadow:0 4px 0 var(--p300)}
+  .btn:disabled{opacity:.5; cursor:default}
+  .pool{
+    min-height:70px; display:flex; flex-wrap:wrap; gap:8px; padding:12px; border-radius:16px;
+    background:var(--p50); border:2px dashed var(--p300); margin-bottom:14px;
+  }
+  .pool:empty::after{content:"Барлық сөз орналастырылды — «Тексеру» батырмасын бас!"; color:var(--muted); font-weight:700; margin:auto}
+  .baskets{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .basket{border-radius:18px; padding:10px; min-height:170px; border:3px solid; transition:transform .12s, box-shadow .12s; cursor:pointer}
+  .basket.kim{background:#eef4ff; border-color:#93c5fd}
+  .basket.ne{background:#fff4e6; border-color:#fdba74}
+  .basket.hover{transform:scale(1.02); box-shadow:0 0 0 5px var(--yellow)}
+  .basket .bt{font-size:1.6rem; font-weight:900; text-align:center; margin-bottom:6px}
+  .basket.kim .bt{color:var(--blue)} .basket.ne .bt{color:#ea580c}
+  .basket .items{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+  .chip{
+    user-select:none; -webkit-user-select:none; touch-action:none;
+    display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid var(--p300);
+    border-radius:999px; padding:7px 14px; font-weight:800; cursor:grab; box-shadow:0 3px 0 var(--p200);
+  }
+  .chip .e{font-size:1.2rem}
+  .chip.sel{border-color:var(--orange); box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+  .chip.ok{border-color:var(--green); background:var(--green-soft)}
+  .chip.bad{border-color:var(--red); background:var(--red-soft); animation:shake .4s}
+  .chip.ghost{position:fixed; z-index:1000; pointer-events:none; transform:translate(-50%,-50%) rotate(-3deg); box-shadow:0 12px 24px rgba(0,0,0,.25)}
+  .chip.placeholder{opacity:.3}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .result{margin-top:14px; padding:12px 16px; border-radius:14px; font-weight:800; display:none}
+  .result.show{display:block}
+  .result.good{background:var(--green-soft); color:#166534}
+  .result.meh{background:var(--yellow-soft); color:#92400e}
+
+  .quiz{text-align:center}
+  .progress{height:12px; background:var(--p100); border-radius:999px; overflow:hidden; margin:6px 0 18px}
+  .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--p500),var(--yellow)); transition:width .3s}
+  .qword{font-size:clamp(2rem,7vw,3rem); font-weight:900; color:var(--p900); margin:6px 0 2px}
+  .qemoji{font-size:3.5rem; line-height:1}
+  .qbtns{display:flex; gap:14px; justify-content:center; margin:18px 0 8px}
+  .qbtn{font:inherit; font-size:1.6rem; font-weight:900; border:0; border-radius:18px; padding:14px 34px; cursor:pointer; color:#fff; transition:transform .08s}
+  .qbtn.kim{background:var(--blue); box-shadow:0 5px 0 #1e40af}
+  .qbtn.ne{background:#ea580c; box-shadow:0 5px 0 #9a3412}
+  .qbtn:active{transform:translateY(4px)}
+  .qbtn:disabled{opacity:.55; cursor:default}
+  .feedback{min-height:28px; font-weight:800}
+  .feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+
+  /* ---------- questions / footer ---------- */
+  .qq li{margin-bottom:10px}
+  .footer{
+    margin-top:26px; background:#fff; border-radius:var(--radius); padding:18px; text-align:center;
+    font-size:clamp(1.3rem,4vw,1.9rem); font-weight:900; font-style:italic; color:var(--p800); box-shadow:var(--shadow);
+    border:3px solid var(--p200);
+  }
+  .small{font-size:.85rem; color:#ede9fe; text-align:center; margin-top:14px}
+  .confetti{position:fixed; top:-20px; z-index:2000; pointer-events:none; font-size:22px; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stars" aria-hidden="true">
+      <i style="left:4%;top:10%;font-size:26px">✦</i>
+      <i style="right:6%;top:4%;font-size:34px;animation-delay:.6s">✦</i>
+      <i style="right:14%;top:55%;font-size:20px;animation-delay:1.2s">✦</i>
+      <i style="left:10%;top:62%;font-size:18px;animation-delay:1.8s">✦</i>
+    </div>
+    <div class="badges">
+      <span class="badge pair">3-ЖҰП</span>
+      <span class="badge la"><span>🧩</span> LearningApps</span>
+    </div>
+    <div class="subject">📘 Қазақ тілі – 3-сынып</div><br>
+    <h1 class="title">«Кім? Не? сұрақтарына жауап беретін сөздер»</h1>
+    <nav class="nav">
+      <a href="#task">Тапсырма</a>
+      <a href="#theory">Ереже</a>
+      <a href="#game1">Ойын 1</a>
+      <a href="#game2">Ойын 2</a>
+      <a href="#criteria">Бағалау</a>
+      <a href="#questions">Сұрақтар</a>
+    </nav>
+  </header>
+
+  <!-- ===== TASK ===== -->
+  <section class="card" id="task">
+    <h2>🔍 Тапсырма</h2>
+    <ol class="steps">
+      <li>
+        <h3>Зерттеу кезеңі</h3>
+        TopIQ платформасындағы электрондық оқулықтың <b>50–53 беттеріндегі</b> тапсырмаларды орындап, тақырыптың мазмұнын зерттеңіздер.
+      </li>
+      <li>
+        <h3>Шығармашылық тапсырма</h3>
+        Зерттеген тапсырмаларға сүйене отырып, <b>LearningApps</b> платформасында 3-сынып оқушыларына арналған өз интерактивті тапсырмаларыңызды құрастырыңыздар.
+      </li>
+    </ol>
+    <div class="note">📌 <b>Талап:</b> Кемінде <b>8 сөзді</b> пайдаланып, «Кім?» және «Не?» сұрақтарына жауап беретін сөздерді <b>сәйкестендіру</b> немесе <b>топтастыру</b> тапсырмасын жасаңыздар.</div>
+  </section>
+
+  <!-- ===== THEORY ===== -->
+  <section class="card" id="theory">
+    <h2>💡 Ереже</h2>
+    <div class="theory">
+      <div class="tbox kim">
+        <div class="q">Кім?</div>
+        <div><b>Адамды</b> білдіретін сөздер «Кім?» сұрағына жауап береді.</div>
+        <div class="ex"><span>👩‍🏫 мұғалім</span><span>🧒 оқушы</span><span>👩 ана</span><span>👨‍⚕️ дәрігер</span></div>
+      </div>
+      <div class="tbox ne">
+        <div class="q">Не?</div>
+        <div><b>Заттарды, жануарларды, құстарды, өсімдіктерді</b> білдіретін сөздер «Не?» сұрағына жауап береді.</div>
+        <div class="ex"><span>📘 кітап</span><span>🐱 мысық</span><span>🐦 құс</span><span>🌸 гүл</span></div>
+      </div>
+    </div>
+    <div class="note">⭐ <b>Есте сақта!</b> Қазақ тілінде жануарлар мен құстардың атауы да <b>«Не?»</b> сұрағына жауап береді: <i>ит – не? мысық – не?</i></div>
+  </section>
+
+  <!-- ===== GAME 1 ===== -->
+  <section class="card" id="game1">
+    <h2>🧺 1-ойын: Топтастыр</h2>
+    <div class="game-head">
+      <div class="muted">Сөзді тиісті себетке <b>сүйреп апар</b> немесе алдымен сөзді, сосын себетті <b>бас</b>.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="g1check">Тексеру</button>
+        <button class="btn ghost" id="g1reset">Қайтадан</button>
+      </div>
+    </div>
+    <div class="pool" id="pool"></div>
+    <div class="baskets">
+      <div class="basket kim" data-type="kim"><div class="bt">Кім?</div><div class="items"></div></div>
+      <div class="basket ne" data-type="ne"><div class="bt">Не?</div><div class="items"></div></div>
+    </div>
+    <div class="result" id="g1result"></div>
+  </section>
+
+  <!-- ===== GAME 2 ===== -->
+  <section class="card" id="game2">
+    <h2>❓ 2-ойын: Сұрақты тап</h2>
+    <div class="quiz" id="quiz">
+      <div class="muted" id="qcount">1 / 10</div>
+      <div class="progress"><div id="qbar"></div></div>
+      <div class="qemoji" id="qemoji"></div>
+      <div class="qword" id="qword"></div>
+      <div class="muted">Бұл сөз қай сұраққа жауап береді?</div>
+      <div class="qbtns">
+        <button class="qbtn kim" data-a="kim">Кім?</button>
+        <button class="qbtn ne" data-a="ne">Не?</button>
+      </div>
+      <div class="feedback" id="qfb"></div>
+    </div>
+    <div class="result" id="g2result"></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn ghost" id="g2reset">Қайтадан ойнау</button></div>
+  </section>
+
+  <!-- ===== CRITERIA ===== -->
+  <section class="card" id="criteria">
+    <h2>🏆 Бағалау критерийлері (20 балл)</h2>
+    <table class="crit">
+      <tr><td class="n"><span class="num" style="background:#16a34a">1</span></td><td>TopIQ-тағы тапсырмаларды зерттеп, орындауы</td><td class="pts">4 балл</td></tr>
+      <tr><td class="n"><span class="num" style="background:#0ea5e9">2</span></td><td>Авторлық тапсырманың тақырыпқа сәйкестігі мен дұрыстығы</td><td class="pts">5 балл</td></tr>
+      <tr><td class="n"><span class="num" style="background:#7c3aed">3</span></td><td>Платформаның интерактивті мүмкіндіктерін тиімді қолдануы</td><td class="pts">4 балл</td></tr>
+      <tr><td class="n"><span class="num" style="background:#f59e0b">4</span></td><td>Дизайн, көрнекілік және түсініктілігі</td><td class="pts">3 балл</td></tr>
+      <tr><td class="n"><span class="num" style="background:#22c55e">5</span></td><td>Тапсырманың дұрыс жұмыс істеуі, сілтеменің ашылуы</td><td class="pts">2 балл</td></tr>
+      <tr><td class="n"><span class="num" style="background:#2563eb">6</span></td><td>Өзге жұптың тапсырмасын орындап, кері байланыс беруі</td><td class="pts">2 балл</td></tr>
+    </table>
+    <div class="total">Жалпы балл: <span class="big">20</span></div>
+  </section>
+
+  <!-- ===== ORDER + QUESTIONS ===== -->
+  <div class="grid2">
+    <section class="card" id="order">
+      <h2>⚙️ Жұмыс тәртібі</h2>
+      <ol class="steps">
+        <li>TopIQ платформасындағы тақырыпты зерттеңіз.</li>
+        <li>LearningApps платформасында тапсырма құрастырыңыз.</li>
+        <li>Дайын жұмысыңыздың сілтемесін басқа жұпқа жіберіңіз.</li>
+        <li>Басқа жұптың тапсырмасын орындап, бағалаңыз.</li>
+      </ol>
+    </section>
+    <section class="card" id="questions">
+      <h2>❔ Қорытынды сұрақтар</h2>
+      <ol class="steps qq">
+        <li>Әзірлеген цифрлық тапсырманы бастауыш сынып оқушыларының оқу үдерісінде қалай қолдануға болады?</li>
+        <li>TopIQ-тағы дайын тапсырма мен өздеріңіз әзірлеген авторлық тапсырманың қандай айырмашылығы бар?</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="footer">💡 Жақсы нәтижеге жетіңіздер! ⭐</div>
+  <div class="small">Қазақ тілі · 3-сынып · 3-жұп</div>
+</div>
+
+<script>
+(() => {
+  const KIM = [
+    ["оқушы","🧒"],["мұғалім","👩‍🏫"],["дәрігер","👨‍⚕️"],["ана","👩"],["әже","👵"],["ата","👴"],
+    ["ұшқыш","👨‍✈️"],["аспазшы","👨‍🍳"],["ғарышкер","👨‍🚀"],["суретші","👩‍🎨"],["бала","👶"],["өрт сөндіруші","👨‍🚒"]
+  ].map(([w,e]) => ({w,e,t:"kim"}));
+  const NE = [
+    ["кітап","📘"],["қалам","🖊️"],["мысық","🐱"],["ит","🐶"],["ағаш","🌳"],["үй","🏠"],["алма","🍎"],
+    ["құс","🐦"],["дәптер","📓"],["күн","☀️"],["гүл","🌸"],["жылқы","🐴"],["доп","⚽"],["сөмке","🎒"],["балық","🐟"]
+  ].map(([w,e]) => ({w,e,t:"ne"}));
+  const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+  function confetti(){
+    const set = ["⭐","🎉","✨","🌟","💜"];
+    for (let i=0;i<40;i++){
+      const s=document.createElement("div"); s.className="confetti";
+      s.textContent=set[i%set.length]; s.style.left=Math.random()*100+"vw";
+      s.style.animationDuration=(1.8+Math.random()*1.8)+"s"; s.style.animationDelay=Math.random()*.5+"s";
+      document.body.appendChild(s); setTimeout(()=>s.remove(),4500);
+    }
+  }
+
+  /* ================= GAME 1: grouping ================= */
+  const pool = document.getElementById("pool");
+  const baskets = [...document.querySelectorAll(".basket")];
+  const res1 = document.getElementById("g1result");
+  let selected = null;
+
+  function makeChip(item){
+    const c=document.createElement("div");
+    c.className="chip"; c.dataset.t=item.t;
+    c.innerHTML=`<span class="e">${item.e}</span><span>${item.w}</span>`;
+    c.addEventListener("pointerdown", startDrag);
+    return c;
+  }
+  function newRound(){
+    pool.innerHTML=""; baskets.forEach(b=>b.querySelector(".items").innerHTML="");
+    res1.className="result"; selected=null;
+    shuffle([...shuffle(KIM).slice(0,8), ...shuffle(NE).slice(0,8)]).forEach(i=>pool.appendChild(makeChip(i)));
+  }
+  function clearMarks(){ document.querySelectorAll("#game1 .chip").forEach(c=>c.classList.remove("ok","bad")); res1.className="result"; }
+  function select(c){
+    if (selected) selected.classList.remove("sel");
+    selected = (selected===c) ? null : c;
+    if (selected) selected.classList.add("sel");
+  }
+  function place(chip, basket){
+    clearMarks(); chip.classList.remove("sel"); selected=null;
+    (basket ? basket.querySelector(".items") : pool).appendChild(chip);
+  }
+  baskets.forEach(b => b.addEventListener("click", e => {
+    if (selected && !e.target.closest(".chip")) place(selected, b);
+  }));
+
+  // pointer-based drag (works for mouse + touch)
+  function startDrag(e){
+    if (e.button !== undefined && e.button !== 0) return;
+    const chip=e.currentTarget, sx=e.clientX, sy=e.clientY;
+    let ghost=null, over=null;
+    chip.setPointerCapture(e.pointerId);
+    const move = ev => {
+      if (!ghost && Math.hypot(ev.clientX-sx, ev.clientY-sy) > 6){
+        ghost=chip.cloneNode(true); ghost.classList.add("ghost"); ghost.classList.remove("sel");
+        document.body.appendChild(ghost); chip.classList.add("placeholder");
+      }
+      if (!ghost) return;
+      ghost.style.left=ev.clientX+"px"; ghost.style.top=ev.clientY+"px";
+      const el=document.elementFromPoint(ev.clientX, ev.clientY);
+      const b=el && el.closest(".basket");
+      if (b!==over){ over&&over.classList.remove("hover"); over=b; over&&over.classList.add("hover"); }
+    };
+    const up = ev => {
+      chip.removeEventListener("pointermove", move);
+      chip.removeEventListener("pointerup", up);
+      chip.removeEventListener("pointercancel", up);
+      if (ghost){
+        ghost.remove(); chip.classList.remove("placeholder");
+        over&&over.classList.remove("hover");
+        const el=document.elementFromPoint(ev.clientX, ev.clientY);
+        const b=el && el.closest(".basket");
+        const toPool=el && el.closest(".pool");
+        if (b) place(chip,b); else if (toPool) place(chip,null);
+      } else {
+        // tap: chip in a basket -> back to pool, chip in pool -> select
+        if (chip.parentElement !== pool && !selected) place(chip,null);
+        else select(chip);
+      }
+    };
+    chip.addEventListener("pointermove", move);
+    chip.addEventListener("pointerup", up);
+    chip.addEventListener("pointercancel", up);
+  }
+
+  document.getElementById("g1check").onclick = () => {
+    let ok=0, total=0;
+    baskets.forEach(b => b.querySelectorAll(".chip").forEach(c => {
+      total++; const good=c.dataset.t===b.dataset.type;
+      c.classList.remove("ok","bad"); void c.offsetWidth;
+      c.classList.add(good?"ok":"bad"); if (good) ok++;
+    }));
+    const left=pool.children.length;
+    if (ok===16){ res1.className="result show good"; res1.textContent="🎉 Жарайсың! Барлық 16 сөз дұрыс топтастырылды!"; confetti(); }
+    else { res1.className="result show meh";
+      res1.textContent=`Дұрыс: ${ok} / 16.` + (total-ok ? " Қызыл сөздерді басқа себетке ауыстыр." : "") + (left ? ` Әлі ${left} сөз орналастырылмаған.` : ""); }
+  };
+  document.getElementById("g1reset").onclick = newRound;
+  newRound();
+
+  /* ================= GAME 2: quiz ================= */
+  const N=10;
+  const qword=document.getElementById("qword"), qemoji=document.getElementById("qemoji"),
+        qcount=document.getElementById("qcount"), qbar=document.getElementById("qbar"),
+        qfb=document.getElementById("qfb"), res2=document.getElementById("g2result"),
+        quiz=document.getElementById("quiz"), qbtns=[...document.querySelectorAll(".qbtn")];
+  let deck, idx, score;
+  function startQuiz(){
+    deck=shuffle([...shuffle(KIM).slice(0,5), ...shuffle(NE).slice(0,5)]);
+    idx=0; score=0; res2.className="result"; quiz.style.display=""; show();
+  }
+  function show(){
+    const it=deck[idx];
+    qword.textContent=it.w; qemoji.textContent=it.e;
+    qcount.textContent=`${idx+1} / ${N}`; qbar.style.width=(idx/N*100)+"%";
+    qfb.textContent=""; qfb.className="feedback"; qbtns.forEach(b=>b.disabled=false);
+  }
+  qbtns.forEach(b => b.onclick = () => {
+    const it=deck[idx], good=b.dataset.a===it.t;
+    qbtns.forEach(x=>x.disabled=true);
+    if (good){ score++; qfb.textContent="✅ Дұрыс!"; qfb.className="feedback ok"; }
+    else { qfb.textContent=`❌ Қате. «${it.w}» – ${it.t==="kim"?"Кім?":"Не?"}`; qfb.className="feedback bad"; }
+    setTimeout(() => {
+      idx++;
+      if (idx<N) show();
+      else {
+        qbar.style.width="100%"; quiz.style.display="none";
+        res2.className="result show " + (score>=8?"good":"meh");
+        res2.textContent = `Нәтиже: ${score} / ${N}. ` + (score===N?"🏆 Керемет!":score>=8?"👏 Өте жақсы!":"💪 Тағы байқап көр!");
+        if (score>=8) confetti();
+      }
+    }, good?700:1500);
+  });
+  document.getElementById("g2reset").onclick = startQuiz;
+  startQuiz();
+})();
+</script>
+</body>
+</html>
